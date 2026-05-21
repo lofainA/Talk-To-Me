@@ -1,0 +1,23 @@
+.login-container {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+}
+
+.login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 300px;
+}
+
+hr {
+    margin: 0px 50px;
+}
+
+.signup-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 300px;
+}

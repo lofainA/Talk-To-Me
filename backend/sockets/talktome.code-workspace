@@ -1,0 +1,20 @@
+{
+  "folders": [
+    {
+      "path": "../..",
+    },
+  ],
+  "settings": {},
+  "persistentTerminals.terminals": [
+    {
+      "name": "Backend",
+      "color": "terminal.ansiYellow",
+      "commands": ["cd backend", "node index.js"],
+    },
+    {
+      "name": "Frontend",
+      "color": "terminal.ansiPink",
+      "commands": ["cd frontend", "npm run dev"],
+    },
+  ],
+}
