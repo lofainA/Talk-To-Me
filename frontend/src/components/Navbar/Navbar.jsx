@@ -3,6 +3,7 @@ import { useSelector, useDispatch } from "react-redux";
 import { useNavigate } from "react-router-dom";
 
 import "./navbar.css";
+import logo from "../../assets/logo.png";
 import { setUsername } from "../../features/user/userSlice";
 
 const Navbar = ({ socket }) => {
@@ -21,15 +22,18 @@ const Navbar = ({ socket }) => {
     }, [username]);
 
     return (
-        <nav className="navbar">
+        <div className="navbar">
             <div className="Profile">
                 <h3>{username}</h3>
             </div>
-            <h3>TalkToMe</h3>
+            <img 
+                className="logo"
+                src={logo} 
+                alt="Logo" />
             <button onClick={handleLogout} className="logout-button">
                 Logout
             </button>
-        </nav>
+        </div>
     )
 };
 

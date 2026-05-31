@@ -1,0 +1,29 @@
+.input {
+    padding: .4rem .6rem;
+    border-radius: 10px;
+    font-family: "Jersey 15", sans-serif;
+    font-size: 18px;
+}
+
+.filled-input {
+    border: 0px;
+    background-color: #FAE7CB;
+    color: #080F1F;
+    
+}
+
+.filled-input:focus {
+    outline: #FFC94D solid 3px;
+    outline-offset: 5px;
+}
+
+.unfilled-input {
+    background-color: transparent;
+    border: 1px solid #FAE7CB; 
+    color: #FAE7CB;
+}
+
+.unfilled-input:focus {
+    outline: #1EBD84 solid 3px;
+    outline-offset: 5px;
+}

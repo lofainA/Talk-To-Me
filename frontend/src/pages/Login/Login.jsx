@@ -3,8 +3,11 @@ import { useNavigate } from "react-router-dom";
 import { useDispatch } from "react-redux";
 
 import "./login.css";
+import logo from "../../assets/logo.png";
 
 import { setUsername } from '../../features/user/userSlice.js';
+import InputField from "../../components/InputField/InputField.jsx";
+import ColoredButton from "../../components/ColoredButton/ColoredButton.jsx";
 
 const Login = ({ socket }) => {
     const navigate = useNavigate();
@@ -52,40 +55,59 @@ const Login = ({ socket }) => {
 
     return (
         <div className="login-container"> 
-            <div className="login-form">
-                <h2>Login</h2>
-                <input
-                    placeholder='Username'
-                    value={loginUsername}
-                    onChange={(e) => setLoginUsername(e.target.value)}
-                />
-                <input
-                    placeholder="Password"
-                    type="password"
-                    value={loginPassword}
-                    onChange={(e) => setLoginPassword(e.target.value)}
-                />
-                <button onClick={() => handleLogin()}>
-                    Login
-                </button>
-            </div>
-            <hr />
-            <div className="signup-form">
-                <h2>Sign Up</h2>
-                <input
-                    placeholder='Username'
-                    value={regUsername}
-                    onChange={(e) => setRegUsername(e.target.value)}
-                />
-                <input
-                    placeholder="Password"
-                    type="password"
-                    value={regPassword}
-                    onChange={(e) => setRegPassword(e.target.value)}
-                />
-                <button onClick={() => handleSignUp()}>
-                    Sign Up
-                </button>
+            <img 
+                className="landing-logo"
+                src={logo} alt="Logo" />
+            <div className="forms-container">
+                <div className="form login-form">
+                    <div className="form-heading">Login</div>
+                    <div className="input-group">
+                        <InputField
+                            placeholder='Username'
+                            value={loginUsername}
+                            onChange={(e) => setLoginUsername(e.target.value)}
+                            style="unfilled"
+                        />
+                        <InputField
+                            placeholder="Password"
+                            type="password"
+                            value={loginPassword}
+                            onChange={(e) => setLoginPassword(e.target.value)}
+                            style="unfilled"
+                        />
+                    </div>
+                    <ColoredButton 
+                        text="Login" 
+                        onClick={handleLogin} 
+                        color="cyan" 
+                        size="medium" 
+                    />
+                </div>
+
+                <div className="form signup-form">
+                    <div className="form-heading">Sign Up</div>
+                    <div className="input-group">
+                        <InputField 
+                            placeholder='Username'
+                            value={regUsername}
+                            onChange={(e) => setRegUsername(e.target.value)}
+                            style="filled"
+                        />
+                        <InputField
+                            placeholder="Password"
+                            type="password"
+                            value={regPassword}
+                            onChange={(e) => setRegPassword(e.target.value)}
+                            style="filled"
+                        />
+                    </div>
+                    <ColoredButton 
+                        text="Sign Up" 
+                        onClick={handleSignUp} 
+                        color="yellow" 
+                        size="medium" 
+                    />
+                </div>
             </div>
         </div>
     );

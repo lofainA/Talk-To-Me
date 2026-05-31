@@ -3,6 +3,7 @@ import { useSelector, useDispatch } from "react-redux";
 import { useNavigate } from "react-router-dom";
 
 import { setRoom } from '../../features/room/roomSlice.js';
+import Navbar from "../../components/Navbar/Navbar.jsx";
 
 const ChatRoom = ({ socket }) => {
     const { roomId, roomName, members } = useSelector((state) => state.room);
@@ -75,6 +76,7 @@ const ChatRoom = ({ socket }) => {
 
     return (
         <div className="chatroom-container">
+            <Navbar socket={socket} />
             <h2>{roomName}</h2>
             <p>Online: {members.length}</p>
             <ul>

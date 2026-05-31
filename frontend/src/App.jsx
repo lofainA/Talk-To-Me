@@ -34,8 +34,7 @@ const App = () => {
     }, []);
 
     return (
-        <div>
-            <Navbar socket={socket} />
+        <div className="body-container">
             <Routes>
                 <Route path="/" element={<Login socket={socket} />} />
                 <Route path="/join" element={<JoinRoom socket={socket} />} />

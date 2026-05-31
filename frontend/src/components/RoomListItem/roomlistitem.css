@@ -1,0 +1,8 @@
+.room-list-item {
+    padding: .5rem .8rem;
+    border: 1px solid #FAE7CB;
+    border-radius: .6rem;
+    font-size: 20px;
+    display: flex;
+    justify-content: space-between;
+}

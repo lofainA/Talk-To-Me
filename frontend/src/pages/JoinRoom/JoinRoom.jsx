@@ -6,6 +6,10 @@ import { setRoom, addMember } from '../../features/room/roomSlice.js';
 import { useEffect } from 'react';
 
 import "./join-room.css";
+import Navbar from '../../components/Navbar/Navbar.jsx';
+import InputField from '../../components/InputField/InputField.jsx';
+import ColoredButton from '../../components/ColoredButton/ColoredButton.jsx';
+import RoomListItem from '../../components/RoomListItem/RoomListItem.jsx';
 
 const JoinRoom = ({ socket }) => {
     const [roomId, setRoomId] = useState("");
@@ -68,38 +72,60 @@ const JoinRoom = ({ socket }) => {
     }, []);
 
     return (
-        <div style={{ padding: "20px" }}>
-            <h2>Create Room</h2>
-            <input
-                placeholder="Room Name"
-                value={roomCreateName}
-                onChange={(e) => setRoomCreateName(e.target.value)}
-            />
-            <button onClick={handleCreateRoom}>
-                Create room
-            </button>
+        <div className='join-room-container'>
 
-            <h2>Join Room</h2>
-            <input
-                placeholder="Room Name"
-                value={roomName}
-                onChange={(e) => setRoomName(e.target.value)} 
-            />
-            <button onClick={() => handleJoinRoom(roomName)}>
-                Join
-            </button>
+            <Navbar socket={socket} />
+            <div className='heading'>Join Room</div>
 
-            <ul className='room-list'>
-                {rooms.map((room, index) => (
-                    <div key={index}
-                         className="room-button">
-                        <li key={index}>{room}</li>
-                        <button onClick={() => handleJoinRoom(room)}>
-                            Join room
-                        </button>
+            <div className='room-container'>
+                <div className='create-room'>
+                    <div style={{ fontSize: "30px"}}>Private Room Code</div>
+                    <InputField
+                        placeholder="Code"
+                        value={roomCreateName}
+                        onChange={(e) => setRoomCreateName(e.target.value)}
+                        type="unfilled"
+                        className="room-code-input"
+                    />
+                    <ColoredButton 
+                        text="Join"
+                        onClick={handleCreateRoom}
+                        color="navy"
+                        className="create-room-button"
+                        size="large"
+                    >
+                        Create room
+                    </ColoredButton>
+                </div>
+    
+                <div className='join-room'>
+                    <div style={{ fontSize: "30px" }}>Public Rooms</div>
+                    <InputField
+                        placeholder="Search room..."
+                        value={roomName}
+                        onChange={(e) => setRoomName(e.target.value)} 
+                        style="filled"
+                        className="search-room-input"
+                    />
+        
+                    <div className='room-list'>
+                        {rooms.map((room, index) => (
+                            <RoomListItem 
+                                key={index} 
+                                roomName={room} 
+                                onJoin={handleJoinRoom} 
+                            />
+                            // <div key={index}
+                            //      className="room-button">
+                            //     <li key={index}>{room}</li>
+                            //     <button onClick={() => handleJoinRoom(room)}>
+                            //         Join room
+                            //     </button>
+                            // </div>
+                        ))}
                     </div>
-                ))}
-            </ul>
+                </div>
+            </div>
         </div>
     );
 }

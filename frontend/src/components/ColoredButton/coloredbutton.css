@@ -1,0 +1,50 @@
+.colored-button {
+    font-family: "Jersey 15", sans-serif;
+    border: 0px;
+    color: white;
+    cursor: pointer;
+}
+
+.medium {
+    border-radius: .6rem;
+    font-size: 20px;
+    padding: .5rem .8rem;
+}
+
+.large {
+    border-radius: .8rem;
+    font-size: 24px;
+    padding: .7rem 1rem;
+}
+
+.cyan {
+    background-color: #1EBD84;
+}
+
+.cyan:hover {
+    background-color: #179768;
+}
+
+.yellow {
+    background-color: #FFC94D;
+}
+
+.yellow:hover {
+    background-color: #cda23f;
+}
+
+.navy {
+    background-color: #080F1F;
+}
+
+.navy:hover {
+    background-color: #152343;
+}
+
+.pink {
+    background-color: #FA6781;
+}
+
+.pink:hover {
+    background-color: #cd556b;
+}
